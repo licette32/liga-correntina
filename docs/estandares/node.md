@@ -36,6 +36,7 @@ e2e/            servidor levantado de verdad
 - JSON siempre. Status correctos: 200, 201, 400 (entrada inválida), 404 (no existe).
 - Error: `{ "error": "mensaje en español" }`.
 - Se valida el body y los parámetros antes de usarlos.
+- El mensaje de error nombra el campo inválido (por ejemplo: `"goles_local debe ser un entero mayor o igual a 0"`).
 - Handler: máximo 15 líneas.
 
 ## TypeScript
