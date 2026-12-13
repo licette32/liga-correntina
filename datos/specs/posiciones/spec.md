@@ -1,7 +1,7 @@
 # Tabla de posiciones
 
 **Módulo:** datos
-**Estado:** aprobada
+**Estado:** implementada
 
 ## Problema
 No hay forma de ver la tabla de posiciones del torneo desde los datos cargados.

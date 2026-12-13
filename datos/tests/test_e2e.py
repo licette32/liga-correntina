@@ -20,3 +20,4 @@ def test_hu1_muestra_la_tabla_de_posiciones():
     salida = subprocess.run([sys.executable, "-c", comando], cwd=SCRIPT.parent, capture_output=True, text=True, check=True)
 
     assert "('boca-unidos', 2, 1, 1, 0, 4, 1, 3, 4)" in salida.stdout
+    assert "('curupay', 2, 0, 0, 2, 0, 3, -3, 0)" in salida.stdout

@@ -10,3 +10,6 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `python liga.py`
+
+Tabla de posiciones: `posiciones(cargar())` usa `sql/posiciones.sql` y devuelve `(equipo, pj, pg, pe, pp, gf, gc, dg, pts)` ordenada por pts, dg, gf, equipo.
+Probar: `python -c "from liga import cargar, posiciones; print(posiciones(cargar()))"` — primera fila `boca-unidos` (4 pts), última `curupay` (0).
