@@ -43,6 +43,10 @@ src/
 - `import type` para tipos.
 - Listas con `key` estable (`id`, nunca el índice).
 
+## Accesibilidad
+
+- Lo que se comunica con color también se comunica con texto: el ganador se marca con una palabra visible (por ejemplo "Ganó"), no solo con un color o un estilo.
+
 ## Tests
 
 - Vitest + Testing Library. Se busca por rol/label (`getByRole`), no por clase CSS.
