@@ -1,7 +1,7 @@
 # Cargar resultados y consultar partidos de un equipo
 
 **Módulo:** node
-**Estado:** borrador
+**Estado:** implementada
 
 ## Problema
 Nadie puede cargar el resultado de un partido ni ver los partidos de un equipo; solo existe `GET /equipos`.
