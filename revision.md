@@ -12,7 +12,9 @@
 - En opencode el agente revisor no es invocable como subagente; lo resolví leyendo .claude/agents/revisor.md y pidiéndole que siga sus instrucciones.
 - La spec llegó a 11 CA (el máximo de sdd-mini es 4). Lo pedí a propósito: un CA por cada nivel de desempate y por cada caso borde (goles vacíos, un solo gol, equipo sin jugar).
 - Antes de aprobar la spec pedí partir CA-1 y agregar CA por desempate. Después de aprobarla, en la fase roja (T1) ajusté CA-9 (gol local vacío) y CA-11 (tabla completa de 8 filas), antes de que existiera código de producción: esos tests fallaban por falta de `posiciones`, no por un resultado distinto. En el verde (T2) no toqué ningún test.
-- Verifiqué a mano la tabla de CA-11 contra el CSV (fechas 1 y 2).
+- Verificación: el agente calculó solo los valores esperados de CA-11. Los comprobé a mano contra el CSV (fechas 1 y 2), porque un test que valida un número incorrecto pasaría igual en verde.
+- Cuando pedí cambios a CA-9 y CA-11, el agente avanzó sin aplicarlos. Lo vi al leer el `git diff` de los tests y se lo reclamé antes de pasar al verde. Leer el diff me sirvió más que confiar en el resumen.
 - Sobre la observación de T3: di el OK después de correr la prueba a mano y antes de que se escribiera el E2E, pero commiteé mientras el agente hacía T4, y por eso el historial junta T1-T3 y el E2E en un solo commit.
 - Limitación: falta un test de un equipo que aparece solo en un partido con un gol nulo.
-- Dificultad técnica: trabajé en Windows con opencode, y el repo estaba en una carpeta de Windows (no en WSL).
+- Nivel de proceso vs riesgo: para una tabla de posiciones chica, 11 CA y el ciclo completo fueron más ceremonia de la necesaria. Lo hice a propósito para practicar, pero en un cambio real de bajo riesgo alcanzaría con menos CA.
+- Checklist antes de commitear: entiendo el SQL (el LEFT JOIN incluye equipos sin partidos jugados y el COALESCE les pone 0), lo probé a mano y con los tests, y no expuse nada sensible (sin claves ni .env).
