@@ -43,6 +43,7 @@ tests/        pytest
 - Type hints en funciones nuevas.
 - Docstring de una línea en funciones públicas.
 - `pathlib.Path`, no concatenar rutas con strings.
+- Funciones de máximo 20 líneas; si pasan, se dividen.
 
 ## Tests
 
